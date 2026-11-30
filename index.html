@@ -12,7 +12,7 @@
 
     <!-- Font Awesome 6 -->
     <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+          href="vendor/fontawesome/css/all.min.css">
 
     <!-- Persian Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2199,6 +2199,7 @@
         }
 
     </style>
+    <link rel="stylesheet" href="liquid-glass.css">
 </head>
 
 <body>
@@ -2223,7 +2224,10 @@
      portfolio/more1.jpg ... portfolio/more11.jpg
 
      نمونه‌کارهای تدوین (ویدیو):
-     portfolio/ttt1.mp4 ... portfolio/ttt6.mp4
+     portfolio/ttt1.mp4 ... portfolio/ttt10.mp4
+
+     چهار ویدیوی جدید را در پوشه portfolio با نام‌های ttt7.mp4 تا ttt10.mp4 قرار دهید.
+     فایل‌های آپلودنشده نمایش داده نمی‌شوند.
 ============================================================ -->
 
 
@@ -3635,78 +3639,142 @@
 </div>
 
 
-<!-- ================= VIDEO MODAL ================= -->
+<!-- ================= CUSTOM VIDEO PLAYER ================= -->
 
-<div class="modal"
-     id="videoModal">
+<div class="modal video-modal"
+     id="videoModal"
+     aria-hidden="true">
 
+    <section class="video-player-card"
+             id="videoPlayer"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="playerHeading">
 
-    <div class="modal-content video-modal-content">
+        <div class="player-heading">
 
-
-        <button class="modal-close"
-                onclick="closeAllModals()">
-
-            <i class="fa-solid fa-xmark"></i>
-
-        </button>
-
-
-        <video
-            id="modalVideo"
-            playsinline
-            preload="metadata"
-            controlsList="nodownload noremoteplayback noplaybackrate"
-            disablePictureInPicture
-            draggable="false"
-        ></video>
-
-
-        <div class="video-controls">
-
-
-            <button class="vc-btn vc-play"
-                    id="modalPlayBtn"
-                    aria-label="Play / Pause">
-
-                <i class="fa-solid fa-play"
-                   id="modalPlayIcon"></i>
-
-            </button>
-
-
-            <span class="vc-time"
-                  id="modalTime">
-
-                0:00 / 0:00
-
-            </span>
-
-
-            <div class="vc-progress"
-                 id="modalProgress">
-
-                <div class="vc-progress-bar"
-                     id="modalProgressBar"></div>
-
+            <div class="player-title-group">
+                <span class="player-live-indicator" aria-hidden="true"></span>
+                <div class="player-title-copy">
+                    <span class="player-eyebrow"
+                          data-fa="نمونه‌کار ویدیویی"
+                          data-en="VIDEO PORTFOLIO">نمونه‌کار ویدیویی</span>
+                    <h2 id="playerHeading"
+                        data-fa="در حال پخش"
+                        data-en="Now playing">در حال پخش</h2>
+                </div>
             </div>
 
-
-            <button class="vc-btn"
-                    id="modalMuteBtn"
-                    aria-label="Sound">
-
-                <i class="fa-solid fa-volume-high"
-                   id="modalMuteIcon"></i>
-
+            <button class="player-close"
+                    id="playerCloseBtn"
+                    type="button"
+                    aria-label="Close video">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
-
 
         </div>
 
+        <div class="player-stage"
+             id="playerStage">
 
-    </div>
+            <video id="modalVideo"
+                   playsinline
+                   preload="metadata"
+                   controlsList="nodownload noremoteplayback noplaybackrate"
+                   disablePictureInPicture
+                   draggable="false"
+                   aria-label="Video portfolio preview"></video>
 
+            <div class="player-status"
+                 id="playerLoading"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+                <span class="player-spinner" aria-hidden="true"></span>
+                <span data-fa="در حال بارگذاری ویدیو..."
+                      data-en="Loading video...">در حال بارگذاری ویدیو...</span>
+            </div>
+
+            <div class="player-status player-error"
+                 id="playerError"
+                 role="alert"
+                 hidden>
+                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                <span data-fa="پخش این ویدیو ممکن نیست. دوباره تلاش کن."
+                      data-en="This video could not be played. Please try again.">پخش این ویدیو ممکن نیست. دوباره تلاش کن.</span>
+            </div>
+
+            <button class="player-center-play"
+                    id="playerCenterPlay"
+                    type="button"
+                    aria-label="Play video">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+            </button>
+
+            <div class="player-control-panel">
+
+                <input class="player-seek"
+                       id="playerSeek"
+                       type="range"
+                       min="0"
+                       max="100"
+                       step="0.1"
+                       value="0"
+                       aria-label="Seek video">
+
+                <div class="player-control-row">
+
+                    <button class="player-control-btn player-play-btn"
+                            id="playerPlayBtn"
+                            type="button"
+                            aria-label="Play video">
+                        <i class="fa-solid fa-play"
+                           id="playerPlayIcon"
+                           aria-hidden="true"></i>
+                    </button>
+
+                    <span class="player-time" aria-live="off">
+                        <span id="playerCurrentTime">0:00</span>
+                        <span aria-hidden="true"> / </span>
+                        <span id="playerDuration">0:00</span>
+                    </span>
+
+                    <span class="player-control-spacer"></span>
+
+                    <button class="player-control-btn"
+                            id="playerMuteBtn"
+                            type="button"
+                            aria-label="Mute audio">
+                        <i class="fa-solid fa-volume-high"
+                           id="playerMuteIcon"
+                           aria-hidden="true"></i>
+                    </button>
+
+                    <input class="player-volume"
+                           id="playerVolume"
+                           type="range"
+                           min="0"
+                           max="1"
+                           step="0.01"
+                           value="0.8"
+                           aria-label="Volume">
+
+                    <button class="player-control-btn"
+                            id="playerFullscreenBtn"
+                            type="button"
+                            aria-label="Enter fullscreen">
+                        <i class="fa-solid fa-expand"
+                           id="playerFullscreenIcon"
+                           aria-hidden="true"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
 
 </div>
 
@@ -3818,7 +3886,11 @@
         "portfolio/ttt3.mp4",
         "portfolio/ttt4.mp4",
         "portfolio/ttt5.mp4",
-        "portfolio/ttt6.mp4"
+        "portfolio/ttt6.mp4",
+        "portfolio/ttt7.mp4",
+        "portfolio/ttt8.mp4",
+        "portfolio/ttt9.mp4",
+        "portfolio/ttt10.mp4"
 
     ];
 
@@ -4146,6 +4218,30 @@
         `;
 
 
+        const video =
+            card.querySelector("video");
+
+
+        video.addEventListener(
+            "error",
+            () => {
+
+                if (previewObserver) {
+
+                    previewObserver.unobserve(
+                        video
+                    );
+
+                }
+
+
+                card.remove();
+
+            },
+            { once: true }
+        );
+
+
         card.addEventListener(
             "click",
             () => {
@@ -4261,6 +4357,11 @@
             "active"
         );
 
+        modal.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
 
         document.body.style.overflow =
             "hidden";
@@ -4281,6 +4382,11 @@
                         "active"
                     );
 
+                    modal.setAttribute(
+                        "aria-hidden",
+                        "true"
+                    );
+
                 }
             );
 
@@ -4289,41 +4395,39 @@
             "";
 
 
-        /* پاک‌سازی ویدیوی مودال */
+        /* Stop and release the custom player whenever a modal closes. */
 
         if (modalVideo) {
 
-            try {
+            modalVideo.pause();
 
-                modalVideo.pause();
+            if (modalVideo.hasAttribute("src")) {
 
-            }
-
-            catch (error) {
-
-                console.log(error);
-
-            }
-
-
-            modalVideo.style.width = "";
-
-            modalVideo.style.height = "";
-
-
-            if (
-                modalVideo.hasAttribute(
-                    "src"
-                )
-            ) {
-
-                modalVideo.removeAttribute(
-                    "src"
-                );
-
+                modalVideo.removeAttribute("src");
                 modalVideo.load();
 
             }
+
+        }
+
+
+        if (videoPlayer) {
+
+            videoPlayer.classList.remove("is-playing");
+
+        }
+
+
+        if (playerLoading) {
+
+            playerLoading.hidden = true;
+
+        }
+
+
+        if (playerError) {
+
+            playerError.hidden = true;
 
         }
 
@@ -4358,6 +4462,11 @@
 
         modal.classList.add(
             "active"
+        );
+
+        modal.setAttribute(
+            "aria-hidden",
+            "false"
         );
 
 
@@ -4434,596 +4543,420 @@
 
 
     /* =========================================================
-       VIDEO MODAL
-       - قاب پخش دقیقاً به اندازه‌ی نسبت تصویر ویدیو
-       - با صدا پخش می‌شود
-       - کنترل پخش/مکث + نوار زمان + دکمه صدا
+       CUSTOM VIDEO PLAYER
+       Native media decoding, fully custom glass controls.
     ========================================================= */
 
+    const videoModal =
+        document.getElementById("videoModal");
+
+    const videoPlayer =
+        document.getElementById("videoPlayer");
 
     const modalVideo =
-        document.getElementById(
-            "modalVideo"
-        );
+        document.getElementById("modalVideo");
 
+    const playerLoading =
+        document.getElementById("playerLoading");
 
-    const modalPlayBtn =
-        document.getElementById(
-            "modalPlayBtn"
-        );
+    const playerError =
+        document.getElementById("playerError");
 
+    const playerCloseBtn =
+        document.getElementById("playerCloseBtn");
 
-    const modalPlayIcon =
-        document.getElementById(
-            "modalPlayIcon"
-        );
+    const playerCenterPlay =
+        document.getElementById("playerCenterPlay");
 
+    const playerPlayBtn =
+        document.getElementById("playerPlayBtn");
 
-    const modalMuteBtn =
-        document.getElementById(
-            "modalMuteBtn"
-        );
+    const playerPlayIcon =
+        document.getElementById("playerPlayIcon");
 
+    const playerMuteBtn =
+        document.getElementById("playerMuteBtn");
 
-    const modalMuteIcon =
-        document.getElementById(
-            "modalMuteIcon"
-        );
+    const playerMuteIcon =
+        document.getElementById("playerMuteIcon");
 
+    const playerSeek =
+        document.getElementById("playerSeek");
 
-    const modalTime =
-        document.getElementById(
-            "modalTime"
-        );
+    const playerCurrentTime =
+        document.getElementById("playerCurrentTime");
 
+    const playerDuration =
+        document.getElementById("playerDuration");
 
-    const modalProgress =
-        document.getElementById(
-            "modalProgress"
-        );
+    const playerVolume =
+        document.getElementById("playerVolume");
 
+    const playerFullscreenBtn =
+        document.getElementById("playerFullscreenBtn");
 
-    const modalProgressBar =
-        document.getElementById(
-            "modalProgressBar"
-        );
+    const playerFullscreenIcon =
+        document.getElementById("playerFullscreenIcon");
+
+    let previousVolume = 0.8;
 
 
     function formatTime(seconds) {
 
-        if (
-            !isFinite(seconds) ||
-            seconds < 0
-        ) {
-
+        if (!Number.isFinite(seconds) || seconds < 0) {
             return "0:00";
-
         }
 
+        const wholeSeconds = Math.floor(seconds);
+        const totalMinutes = Math.floor(wholeSeconds / 60);
+        const hours = Math.floor(totalMinutes / 60);
+        const minutes = totalMinutes % 60;
+        const remainder = wholeSeconds % 60;
 
-        const minutes =
-            Math.floor(seconds / 60);
+        if (hours > 0) {
+            return `${hours}:${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
+        }
+
+        return `${totalMinutes}:${String(remainder).padStart(2, "0")}`;
+
+    }
 
 
-        const remaining =
-            Math.floor(seconds % 60);
+    function setPlayerState(isPlaying) {
+
+        videoPlayer.classList.toggle(
+            "is-playing",
+            isPlaying
+        );
+
+        playerPlayIcon.className = isPlaying
+            ? "fa-solid fa-pause"
+            : "fa-solid fa-play";
+
+        const playLabel = currentLanguage === "fa"
+            ? (isPlaying ? "مکث ویدیو" : "پخش ویدیو")
+            : (isPlaying ? "Pause video" : "Play video");
+
+        playerPlayBtn.setAttribute("aria-label", playLabel);
+        playerCenterPlay.setAttribute("aria-label", playLabel);
+
+    }
 
 
-        return (
-            minutes +
-            ":" +
-            (
-                remaining < 10
-                    ? "0"
-                    : ""
-            ) +
-            remaining
+    function updatePlayerProgress() {
+
+        const duration = modalVideo.duration;
+        const currentTime = Number.isFinite(modalVideo.currentTime)
+            ? modalVideo.currentTime
+            : 0;
+
+        playerCurrentTime.textContent = formatTime(currentTime);
+        playerDuration.textContent = formatTime(duration);
+
+        const progress = Number.isFinite(duration) && duration > 0
+            ? Math.min(100, Math.max(0, (currentTime / duration) * 100))
+            : 0;
+
+        playerSeek.value = progress.toFixed(1);
+        playerSeek.style.setProperty(
+            "--seek-progress",
+            `${progress}%`
+        );
+        playerSeek.disabled = !Number.isFinite(duration) || duration <= 0;
+
+    }
+
+
+    function updatePlayerVolume() {
+
+        const isMuted = modalVideo.muted || modalVideo.volume === 0;
+
+        playerMuteIcon.className = isMuted
+            ? "fa-solid fa-volume-xmark"
+            : "fa-solid fa-volume-high";
+
+        playerVolume.value = isMuted
+            ? "0"
+            : String(modalVideo.volume);
+
+        playerMuteBtn.setAttribute(
+            "aria-label",
+            currentLanguage === "fa"
+                ? (isMuted ? "روشن کردن صدا" : "قطع صدا")
+                : (isMuted ? "Unmute audio" : "Mute audio")
         );
 
     }
 
 
-    function updateMuteIcon() {
+    function showPlayerLoading(show) {
 
-        modalMuteIcon.className =
-
-            (
-                modalVideo.muted ||
-                modalVideo.volume === 0
-            )
-
-                ? "fa-solid fa-volume-xmark"
-
-                : "fa-solid fa-volume-high";
+        playerLoading.hidden = !show;
 
     }
 
 
-    function setModalPlayingUI(isPlaying) {
+    async function togglePlayerPlayback() {
 
-        modalPlayIcon.className =
+        if (modalVideo.paused || modalVideo.ended) {
 
-            isPlaying
-
-                ? "fa-solid fa-pause"
-
-                : "fa-solid fa-play";
-
-    }
-
-
-    /* ---------- تنظیم دقیق اندازه‌ی ویدیو ---------- */
-
-    function fitModalVideo() {
-
-        if (
-            !modalVideo.videoWidth ||
-            !modalVideo.videoHeight
-        ) {
-
-            return;
-
-        }
-
-
-        const ratio =
-
-            modalVideo.videoWidth /
-
-            modalVideo.videoHeight;
-
-
-        const maxW =
-
-            window.innerWidth * 0.94;
-
-
-        const maxH =
-
-            window.innerHeight * 0.72;
-
-
-        let w = maxW;
-
-        let h = w / ratio;
-
-
-        if (h > maxH) {
-
-            h = maxH;
-
-            w = h * ratio;
-
-        }
-
-
-        modalVideo.style.width =
-            Math.round(w) + "px";
-
-
-        modalVideo.style.height =
-            Math.round(h) + "px";
-
-    }
-
-
-    modalVideo.addEventListener(
-        "loadedmetadata",
-        () => {
-
-            fitModalVideo();
-
-
-            modalTime.textContent =
-
-                formatTime(
-                    modalVideo.currentTime
-                ) +
-
-                " / " +
-
-                formatTime(
-                    modalVideo.duration
-                );
-
-        }
-    );
-
-
-    window.addEventListener(
-        "resize",
-        () => {
-
-            if (
-                document
-                    .getElementById(
-                        "videoModal"
-                    )
-                    .classList
-                    .contains(
-                        "active"
-                    )
-            ) {
-
-                fitModalVideo();
-
+            try {
+                await modalVideo.play();
+            }
+            catch (error) {
+                setPlayerState(false);
             }
 
         }
-    );
+        else {
+            modalVideo.pause();
+        }
+
+    }
 
 
     function openVideoModal(path) {
 
-        /* پیش‌نمایش‌های کوچک متوقف شوند */
-
         document
-            .querySelectorAll(
-                ".video-card video"
-            )
-            .forEach(
-                video => video.pause()
-            );
-
+            .querySelectorAll(".video-card video")
+            .forEach(video => video.pause());
 
         closeAllModals();
 
+        videoModal.classList.add("active");
+        videoModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
 
-        modalVideo.src =
-            path;
+        playerError.hidden = true;
+        showPlayerLoading(true);
+        setPlayerState(false);
 
-
+        previousVolume = 0.8;
         modalVideo.muted = false;
+        modalVideo.volume = previousVolume;
+        updatePlayerVolume();
 
-        modalVideo.volume = 1;
+        playerSeek.value = "0";
+        playerSeek.style.setProperty("--seek-progress", "0%");
+        playerCurrentTime.textContent = "0:00";
+        playerDuration.textContent = "0:00";
+        playerSeek.disabled = true;
 
+        modalVideo.src = path;
+        modalVideo.load();
 
-        updateMuteIcon();
-
-
-        modalProgressBar.style.width =
-            "0%";
-
-
-        modalTime.textContent =
-            "0:00 / 0:00";
-
-
-        const modal =
-            document.getElementById(
-                "videoModal"
-            );
-
-
-        modal.classList.add(
-            "active"
-        );
-
-
-        document.body.style.overflow =
-            "hidden";
-
-
-        /* چون کاربر خودش کلیک کرده، صدا آزاد است */
-
-        const playPromise =
-            modalVideo.play();
-
-
-        if (
-            playPromise &&
-            typeof playPromise.catch ===
-                "function"
-        ) {
-
-            playPromise.catch(
-                () => {
-
-                    setModalPlayingUI(
-                        false
-                    );
-
-                }
-            );
-
+        const playRequest = modalVideo.play();
+        if (playRequest && typeof playRequest.catch === "function") {
+            playRequest.catch(() => setPlayerState(false));
         }
 
     }
 
 
-    function toggleModalVideo() {
-
-        if (
-            modalVideo.paused
-        ) {
-
-            const playPromise =
-                modalVideo.play();
-
-
-            if (
-                playPromise &&
-                typeof playPromise.catch ===
-                    "function"
-            ) {
-
-                playPromise.catch(
-                    () => {
-
-                        setModalPlayingUI(
-                            false
-                        );
-
-                    }
-                );
-
-            }
-
-        }
-
-        else {
-
-            modalVideo.pause();
-
-        }
-
-    }
-
-
-    modalPlayBtn.addEventListener(
+    playerCloseBtn.addEventListener(
         "click",
-        toggleModalVideo
+        closeAllModals
     );
 
+    playerPlayBtn.addEventListener(
+        "click",
+        togglePlayerPlayback
+    );
+
+    playerCenterPlay.addEventListener(
+        "click",
+        togglePlayerPlayback
+    );
 
     modalVideo.addEventListener(
         "click",
-        toggleModalVideo
+        togglePlayerPlayback
     );
-
 
     modalVideo.addEventListener(
         "play",
-        () => {
-
-            setModalPlayingUI(
-                true
-            );
-
-        }
+        () => setPlayerState(true)
     );
-
 
     modalVideo.addEventListener(
         "pause",
-        () => {
-
-            setModalPlayingUI(
-                false
-            );
-
-        }
+        () => setPlayerState(false)
     );
-
 
     modalVideo.addEventListener(
-        "ended",
+        "waiting",
+        () => showPlayerLoading(true)
+    );
+
+    modalVideo.addEventListener(
+        "canplay",
+        () => showPlayerLoading(false)
+    );
+
+    modalVideo.addEventListener(
+        "playing",
         () => {
-
-            setModalPlayingUI(
-                false
-            );
-
-
-            modalProgressBar.style.width =
-                "0%";
-
+            showPlayerLoading(false);
+            setPlayerState(true);
         }
     );
 
+    modalVideo.addEventListener(
+        "loadedmetadata",
+        () => {
+            showPlayerLoading(false);
+            updatePlayerProgress();
+        }
+    );
+
+    modalVideo.addEventListener(
+        "durationchange",
+        updatePlayerProgress
+    );
 
     modalVideo.addEventListener(
         "timeupdate",
+        updatePlayerProgress
+    );
+
+    modalVideo.addEventListener(
+        "ended",
+        () => setPlayerState(false)
+    );
+
+    modalVideo.addEventListener(
+        "volumechange",
+        updatePlayerVolume
+    );
+
+    modalVideo.addEventListener(
+        "error",
         () => {
-
-            if (
-                !modalVideo.duration ||
-                !isFinite(
-                    modalVideo.duration
-                )
-            ) {
-
-                return;
-
-            }
-
-
-            modalProgressBar.style.width =
-
-                (
-                    modalVideo.currentTime /
-                    modalVideo.duration *
-                    100
-                ) +
-                "%";
-
-
-            modalTime.textContent =
-
-                formatTime(
-                    modalVideo.currentTime
-                ) +
-
-                " / " +
-
-                formatTime(
-                    modalVideo.duration
-                );
-
+            showPlayerLoading(false);
+            playerError.hidden = false;
+            setPlayerState(false);
         }
     );
 
+    playerSeek.addEventListener(
+        "input",
+        () => {
+            if (!Number.isFinite(modalVideo.duration) || modalVideo.duration <= 0) {
+                return;
+            }
 
-    /* ---------- نوار زمان (کلیک + کشیدن) ---------- */
-
-    let isSeeking = false;
-
-
-    function seekModalVideo(clientX) {
-
-        const rect =
-            modalProgress
-                .getBoundingClientRect();
-
-
-        if (
-            !rect.width ||
-            !modalVideo.duration
-        ) {
-
-            return;
-
+            const fraction = Number(playerSeek.value) / 100;
+            modalVideo.currentTime = fraction * modalVideo.duration;
+            updatePlayerProgress();
         }
+    );
 
+    playerMuteBtn.addEventListener(
+        "click",
+        () => {
+            if (modalVideo.muted || modalVideo.volume === 0) {
+                modalVideo.muted = false;
+                modalVideo.volume = previousVolume || 0.8;
+            }
+            else {
+                previousVolume = modalVideo.volume;
+                modalVideo.muted = true;
+            }
 
-        let ratio =
-            (
-                clientX -
-                rect.left
-            ) /
-            rect.width;
+            updatePlayerVolume();
+        }
+    );
 
+    playerVolume.addEventListener(
+        "input",
+        () => {
+            const volume = Math.min(1, Math.max(0, Number(playerVolume.value)));
+            modalVideo.volume = volume;
+            modalVideo.muted = volume === 0;
 
-        ratio =
-            Math.min(
-                Math.max(
-                    ratio,
-                    0
-                ),
-                1
-            );
+            if (volume > 0) {
+                previousVolume = volume;
+            }
 
+            updatePlayerVolume();
+        }
+    );
 
-        modalVideo.currentTime =
-            ratio *
-            modalVideo.duration;
+    async function togglePlayerFullscreen() {
 
-
-        modalProgressBar.style.width =
-            (
-                ratio *
-                100
-            ) +
-            "%";
+        try {
+            if (document.fullscreenElement) {
+                await document.exitFullscreen();
+            }
+            else if (videoPlayer.requestFullscreen) {
+                await videoPlayer.requestFullscreen();
+            }
+            else if (modalVideo.webkitEnterFullscreen) {
+                modalVideo.webkitEnterFullscreen();
+            }
+        }
+        catch (error) {
+            /* Fullscreen may be restricted by the browser or device. */
+        }
 
     }
 
-
-    modalProgress.addEventListener(
-        "pointerdown",
-        event => {
-
-            isSeeking = true;
-
-
-            if (
-                modalProgress
-                    .setPointerCapture
-            ) {
-
-                modalProgress
-                    .setPointerCapture(
-                        event.pointerId
-                    );
-
-            }
-
-
-            seekModalVideo(
-                event.clientX
-            );
-
-        }
-    );
-
-
-    modalProgress.addEventListener(
-        "pointermove",
-        event => {
-
-            if (
-                isSeeking
-            ) {
-
-                seekModalVideo(
-                    event.clientX
-                );
-
-            }
-
-        }
-    );
-
-
-    modalProgress.addEventListener(
-        "pointerup",
-        event => {
-
-            isSeeking = false;
-
-
-            if (
-                modalProgress
-                    .hasPointerCapture &&
-                modalProgress
-                    .hasPointerCapture(
-                        event.pointerId
-                    )
-            ) {
-
-                modalProgress
-                    .releasePointerCapture(
-                        event.pointerId
-                    );
-
-            }
-
-        }
-    );
-
-
-    modalProgress.addEventListener(
-        "pointercancel",
-        () => {
-
-            isSeeking = false;
-
-        }
-    );
-
-
-    /* ---------- دکمه صدا ---------- */
-
-    modalMuteBtn.addEventListener(
+    playerFullscreenBtn.addEventListener(
         "click",
+        togglePlayerFullscreen
+    );
+
+    document.addEventListener(
+        "fullscreenchange",
         () => {
+            const isFullscreen = document.fullscreenElement === videoPlayer;
+            playerFullscreenIcon.className = isFullscreen
+                ? "fa-solid fa-compress"
+                : "fa-solid fa-expand";
 
-            modalVideo.muted =
-                !modalVideo.muted;
+            playerFullscreenBtn.setAttribute(
+                "aria-label",
+                currentLanguage === "fa"
+                    ? (isFullscreen ? "خروج از تمام‌صفحه" : "تمام‌صفحه")
+                    : (isFullscreen ? "Exit fullscreen" : "Enter fullscreen")
+            );
+        }
+    );
 
-
-            if (
-                !modalVideo.muted &&
-                modalVideo.volume === 0
-            ) {
-
-                modalVideo.volume = 1;
-
+    document.addEventListener(
+        "keydown",
+        event => {
+            if (!videoModal.classList.contains("active")) {
+                return;
             }
 
+            if (event.target instanceof HTMLInputElement) {
+                return;
+            }
 
-            updateMuteIcon();
+            const key = event.key.toLowerCase();
 
+            if (key === " " || key === "k") {
+                event.preventDefault();
+                togglePlayerPlayback();
+            }
+            else if (key === "arrowleft" || key === "arrowright") {
+                event.preventDefault();
+                const direction = key === "arrowright" ? 1 : -1;
+                const duration = modalVideo.duration;
+                if (Number.isFinite(duration)) {
+                    modalVideo.currentTime = Math.min(
+                        duration,
+                        Math.max(0, modalVideo.currentTime + direction * 5)
+                    );
+                }
+            }
+            else if (key === "m") {
+                playerMuteBtn.click();
+            }
+            else if (key === "f") {
+                togglePlayerFullscreen();
+            }
         }
     );
 
